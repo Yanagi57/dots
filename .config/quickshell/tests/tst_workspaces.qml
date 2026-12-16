@@ -19,4 +19,18 @@ TestCase {
     function test_no_monitor() {
         compare(WS.visible([{ id: 1, monitor: null }], "A"), [])
     }
+    function test_work_ids() {
+        const wins = [
+            { cls: "brave-work", workspaceId: 10 },
+            { cls: "work-term", workspaceId: 10 },
+            { cls: "work-term", workspaceId: 3 },
+            { cls: "brave-browser", workspaceId: 1 },
+            { cls: "brave-work-ish", workspaceId: 2 },
+            { cls: "", workspaceId: 4 },
+        ]
+        compare(WS.workIds(wins), [3, 10])
+    }
+    function test_work_ids_empty() {
+        compare(WS.workIds([]), [])
+    }
 }
