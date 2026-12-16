@@ -196,6 +196,7 @@ hl.bind(mainMod .. " + Tab",               hl.dsp.global("quickshell:switcher-ne
 hl.bind(mainMod .. " + SHIFT + Tab",       hl.dsp.global("quickshell:switcher-prev"))
 hl.bind(mainMod .. " + F1",                hl.dsp.exec_cmd("qs ipc call overview toggle"))
 hl.bind(mainMod .. " + SHIFT + W",         hl.dsp.exec_cmd("qs kill; qs -d"))
+hl.bind(mainMod .. " + W",                 hl.dsp.exec_cmd(home .. "/bin/work-mode.sh"))
 
 -- Dwindle
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
@@ -287,6 +288,14 @@ hl.window_rule({
     float   = true,
     no_blur = true,
     pin     = true,
+})
+
+-- Work mode: work Brave + pi terminal live on workspace 10 with a teal border
+hl.window_rule({
+    name         = "work-windows",
+    match        = { class = "^(brave-work|work-term)$" },
+    workspace    = "10",
+    border_color = "rgb(4DD9C0)",
 })
 
 hl.window_rule({

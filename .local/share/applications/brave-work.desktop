@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Brave (Work)
+Comment=Work browser (Agora), separate from personal Brave
+Exec=sh -c 'brave --user-data-dir="$HOME/.local/share/brave-work" --class=brave-work'
+Icon=brave-browser
+StartupWMClass=brave-work
+Terminal=false
+Categories=Network;WebBrowser;
