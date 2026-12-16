@@ -37,7 +37,7 @@ local home        = os.getenv("HOME")
 -------------------
 
 hl.on("hyprland.start", function()
-    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
+    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP ZDOTDIR XDG_CONFIG_HOME XDG_DATA_HOME XDG_CACHE_HOME XDG_STATE_HOME")
     hl.exec_cmd("qs -d")
     hl.exec_cmd("hypridle")
     hl.exec_cmd("awww-daemon & awww img $HOME/.config/backgrounds/khaled-ali-unsplash.jpg")

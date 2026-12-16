@@ -11,7 +11,7 @@ export HISTFILE="$XDG_CACHE_HOME/zsh/zsh-history"
 export HISTCONTROL=ignoreboth  # ignore duplicates & commands starting with space
 
 # ===== PATH =====
-export PATH="$PATH:$HOME/bin:$XDG_DATA_HOME/npm/bin:$(go env GOPATH)/bin:$HOME/.local/bin"
+export PATH="$PATH:$HOME/bin:$XDG_DATA_HOME/npm/bin:$(go env GOPATH)/bin:$HOME/.local/bin:$HOME/.local/share/android-sdk/platform-tools/"
 
 # ===== Plugins =====
 [ -f $XDG_CONFIG_HOME/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ] && source $XDG_CONFIG_HOME/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
@@ -71,6 +71,7 @@ alias gs='git status'
 alias gp='git push'
 alias gl='git log --oneline --graph --all'
 alias rm='rm -i'
+alias pi="ssh pi -t 'bash -l -c herdr'"
 
 # ===== Mise activation =====
 eval "$(mise activate zsh)"
@@ -80,5 +81,5 @@ eval "$(mise activate zsh)"
 [ -f /usr/share/fzf/key-bindings.zsh ] && source /usr/share/fzf/key-bindings.zsh
 
 export CRYPTOGRAPHY_OPENSSL_NO_LEGACY=1
+export ANDROID_NDK_HOME="$HOME/.local/share/android-sdk/ndk/30.0.16248370"
 
-alias pi="ssh pi -t 'bash -l -c herdr'"

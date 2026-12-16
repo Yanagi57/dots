@@ -40,3 +40,6 @@ bin/Config.toml
 .config/obs**
 .superpowers/
 .config/VS*
+.config/Android*
+.config/gh*
+.config/user*
