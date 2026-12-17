@@ -6,7 +6,7 @@ import qs.services
 import qs.widgets
 import "../../lib/workspaces.js" as WS
 
-// Dots per workspace; the active one stretches into a gold pill.
+// A digit per workspace; the active one becomes a gold pill.
 // Workspaces holding work-mode windows are teal instead.
 Island {
     id: root
@@ -38,22 +38,35 @@ Island {
             readonly property bool special: modelData.id < 0
             readonly property bool work: root.workIds.includes(modelData.id)
 
-            implicitWidth: modelData.active ? 22 : 8
-            implicitHeight: 8
-            radius: 4
-            color: modelData.active ? (work ? Theme.teal : Theme.gold)
+            // Inactive: bare digit in the state colour. Active: pill in that colour, dark digit.
+            readonly property color accent: modelData.active ? (work ? Theme.teal : Theme.gold)
                  : modelData.urgent ? Theme.warning
                  : work ? Theme.teal
                  : special ? Theme.tealDim
                  : dotArea.containsMouse ? Theme.textSecondary
                  : Theme.textTertiary
+
+            implicitWidth: modelData.active ? 24 : 14
+            implicitHeight: 16
+            radius: 8
+            color: modelData.active ? accent : Qt.rgba(accent.r, accent.g, accent.b, 0)
             Behavior on implicitWidth { NumberAnimation { duration: Theme.animFast; easing.type: Easing.OutCubic } }
             Behavior on color { ColorAnimation { duration: Theme.animFast } }
+
+            Text {
+                anchors.centerIn: parent
+                text: dot.special ? "S" : dot.modelData.id
+                color: dot.modelData.active ? Theme.base : dot.accent
+                font.family: Theme.fontFamily
+                font.pixelSize: 11
+                font.bold: true
+                Behavior on color { ColorAnimation { duration: Theme.animFast } }
+            }
 
             MouseArea {
                 id: dotArea
                 anchors.fill: parent
-                anchors.margins: -4
+                anchors.margins: -2
                 hoverEnabled: true
                 cursorShape: Qt.PointingHandCursor
                 onClicked: dot.modelData.activate()
