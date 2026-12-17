@@ -10,6 +10,9 @@ export SAVEHIST=10000
 export HISTFILE="$XDG_CACHE_HOME/zsh/zsh-history"
 export HISTCONTROL=ignoreboth  # ignore duplicates & commands starting with space
 
+zstyle ':completion:*' cache-path "$XDG_CACHE_HOME/zsh/zcompcache"
+alias yarn='yarn --use-yarnrc "$XDG_CONFIG_HOME/yarn/config"'
+
 # ===== PATH =====
 export PATH="$PATH:$HOME/bin:$XDG_DATA_HOME/npm/bin:$(go env GOPATH)/bin:$HOME/.local/bin:$HOME/.local/share/android-sdk/platform-tools/"
 
